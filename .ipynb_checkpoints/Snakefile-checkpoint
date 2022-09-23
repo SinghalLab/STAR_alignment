@@ -1,7 +1,0 @@
-configfile: "config/config.yaml"
-
-module STARalign:
-    snakefile: "rules/alignReads.smk"
-    config: config
-    
-use rule * from STARalign
