@@ -1,12 +1,12 @@
-rule alignQuantReads:
+rule alignReads:
     conda
         "../envs/STAR.yaml
     input: 
-        reads="data/{dataset}/fastq_files/{samples}.fastq.gz
-        anno="ref/GRC_m39_gtf/GRC_m39.gtf"
+        reads = "data/rawReads/{samples}.fastq.gz
+        anno = "data/ref/GRCm39_anno.gtf"
     output: 
-        aligned_reads/{sample}/
+        directory("results/alignedReads/{sample}/")
     shell: 
-        "STAR --runThreadN 20 --genomeDir references/genomeDir "
+        "STAR --runThreadN 20 --genomeDir data/ref/starIndex/ "
         "--readFilesIn {input.reads} "
-        "--readFilesCommand zcat --quantMode --sjdbGTFfile {input.anno} --outFileNamePrefix"
+        "--readFilesCommand zcat --quantMode --sjdbGTFfile {input.anno} --outFileNamePrefix {output}/{sample}_"
