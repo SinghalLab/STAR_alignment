@@ -13,6 +13,7 @@ module generateIndex:
 use rule * from generateIndex as Ind_
 
 
+
 module alignReads:
     snakefile: "rules/alignReads.smk"
     config: config

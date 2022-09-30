@@ -12,7 +12,6 @@ rule downloadGenome:
 
 
 rule generateIndex:
-
     conda:
         "../envs/STAR.yaml
     
