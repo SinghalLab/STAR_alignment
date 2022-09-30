@@ -7,7 +7,7 @@ print(SAMPLES)
 
 rule all: 
     input: 
-        expand("results/alignedReads/{sample}/{sample}_ReadsPerGene.out.tab", sample = SAMPLES)
+        expand("results/alignedReads/{sample}_ReadsPerGene.out.tab", sample = SAMPLES)
     
     
 module generateIndex:

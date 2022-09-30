@@ -7,7 +7,7 @@ rule alignReads:
         anno = "data/ref/GRCm39_anno.gtf"
        
     output:
-        "results/alignedReads/{sample}/{sample}_ReadsPerGene.out.tab"
+        "results/alignedReads/{sample}_ReadsPerGene.out.tab"
         
     params:
         outdir = "results/alignedReads/{sample}/"
