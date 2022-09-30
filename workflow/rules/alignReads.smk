@@ -1,5 +1,5 @@
 rule alignReads:
-    conda
+    conda:
         "../envs/STAR.yaml"
         
     input: 
