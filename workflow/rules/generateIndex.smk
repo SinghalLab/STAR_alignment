@@ -1,7 +1,7 @@
 rule downloadGenome: 
-
     output: 
-        directory("data/ref/")
+        anno = "datasets/test/data/ref/GRCm39_anno.gtf",
+        genome = "datasets/test/data/ref/GRCm39.fa"
     
     shell: 
         "(test -d data/ref || mkdir data/ref) "
@@ -9,7 +9,6 @@ rule downloadGenome:
         "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/gencode.vM30.annotation.gtf.gz -O data/ref/GRCm39_anno.gtf.gz "
         "&& cd data/ref; gunzip *.gz"
     
-
 
 
 rule generateIndex:
