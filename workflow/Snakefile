@@ -10,6 +10,7 @@ print(SAMPLES)
 
 rule all: 
     input: 
+        "datasets/test/data/ref/GRCm39_anno.gtf",
         expand("datasets/test/results/alignedReads/{sample}_ReadsPerGene.out.tab", sample = SAMPLES)
     
     
