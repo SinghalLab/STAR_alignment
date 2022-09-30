@@ -16,7 +16,7 @@ rule generateIndex:
         "../envs/STAR.yaml"
     
     input:
-        genome = "data/ref/GRCm39.fa"
+        genome = "data/ref/GRCm39.fa",
         anno = "data/ref/GRCm39_anno.gtf"
     
     output: 
