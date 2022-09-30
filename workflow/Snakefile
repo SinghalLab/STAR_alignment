@@ -30,7 +30,7 @@ rule downloadGenome:
 
 rule generateIndex:
     conda:
-        "../envs/STAR.yaml"
+        "/envs/STAR.yaml"
     
     input:
         genome = "datasets/test/data/ref/GRCm39.fa",
@@ -47,7 +47,7 @@ rule generateIndex:
         
 rule alignReads:
     conda:
-        "../envs/STAR.yaml"
+        "/envs/STAR.yaml"
         
     input: 
         reads = "datasets/test/data/rawReads/{sample}.fastq.gz",
