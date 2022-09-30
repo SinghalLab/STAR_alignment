@@ -3,8 +3,8 @@ rule alignReads:
         "../envs/STAR.yaml"
         
     input: 
-        reads = "data/rawReads/{sample}.fastq.gz",
-        anno = "data/ref/GRCm39_anno.gtf"
+        reads = "datasets/data/rawReads/{sample}.fastq.gz",
+        anno = "datasets/data/ref/GRCm39_anno.gtf"
        
     output:
         "results/alignedReads/{sample}_ReadsPerGene.out.tab"
