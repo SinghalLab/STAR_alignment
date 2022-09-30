@@ -3,7 +3,7 @@ rule alignReads:
         "../envs/STAR.yaml"
         
     input: 
-        reads = "data/rawReads/{samples}.fastq.gz",
+        reads = "data/rawReads/{sample}.fastq.gz",
         anno = "data/ref/GRCm39_anno.gtf"
        
     output:
