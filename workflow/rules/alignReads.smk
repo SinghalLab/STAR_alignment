@@ -1,12 +1,19 @@
 rule alignReads:
+
     conda
         "../envs/STAR.yaml
+        
     input: 
-        reads = "data/rawReads/{samples}.fastq.gz
+        reads = "data/rawReads/{samples}.fastq.gz"
         anno = "data/ref/GRCm39_anno.gtf"
-    output: 
-        directory("results/alignedReads/{sample}/")
+       
+    output:
+        "results/alignedReads/{sample}/{sample}_ReadsPerGene.out.tab"
+        
+    params:
+        outdir = "results/alignedReads/{sample}/"
+       
     shell: 
-        "STAR --runThreadN 20 --genomeDir data/ref/starIndex/ "
+        "STAR --runThreadN 20 --genomeDir data/ref/starIndex/ --genomeLoad LoadAndKeep --outReadsUnmapped Fastx "
         "--readFilesIn {input.reads} "
-        "--readFilesCommand zcat --quantMode --sjdbGTFfile {input.anno} --outFileNamePrefix {output}/{sample}_"
+        "--readFilesCommand zcat --quantMode GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{sample}_ --outSAMtype BAM SortedByCoordinate"

@@ -1,7 +1,20 @@
 configfile: "config/config.yaml"
 
-module STARalign:
+
+rule all: 
+    input: 
+        "results/alignedReads/{sample}/{sample}_ReadsPerGene.out.tab"
+    
+    
+module generateIndex:
+    snakefile: "rules/generateIndex.smk"
+    config: config
+    
+use rule * from generateIndex as Ind_
+
+
+module alignReads:
     snakefile: "rules/alignReads.smk"
     config: config
     
-use rule * from STARalign
+use rule * from alignReads
