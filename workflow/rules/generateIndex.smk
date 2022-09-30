@@ -5,9 +5,9 @@ rule downloadGenome:
     
     shell: 
         "(test -d data/ref || mkdir data/ref) "
-        "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/GRCm39.genome.fa.gz -O data/ref/GRCm39.fa.gz "
-        "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/gencode.vM30.annotation.gtf.gz -O data/ref/GRCm39_anno.gtf.gz "
-        "&& cd data/ref; gunzip *.gz"
+        "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/GRCm39.genome.fa.gz -O datasets/test/data/ref/GRCm39.fa.gz "
+        "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/gencode.vM30.annotation.gtf.gz -O datasets/test/data/ref/GRCm39_anno.gtf.gz "
+        "&& cd datasets/test/data/ref; gunzip *.gz"
     
 
 
@@ -16,8 +16,8 @@ rule generateIndex:
         "../envs/STAR.yaml"
     
     input:
-        genome = "data/ref/GRCm39.fa",
-        anno = "data/ref/GRCm39_anno.gtf"
+        genome = "datasets/test/data/ref/GRCm39.fa",
+        anno = "datasets/test/data/ref/GRCm39_anno.gtf"
     
     output: 
         "data/ref/starIndex/genomeParameters.txt"
