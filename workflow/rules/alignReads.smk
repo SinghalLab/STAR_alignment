@@ -10,7 +10,7 @@ rule alignReads:
         "datasets/test/results/alignedReads/{sample}_ReadsPerGene.out.tab"
         
     params:
-        outdir = "datasets/test/results/alignedReads
+        outdir = "datasets/test/results/alignedReads"
        
     shell: 
         "STAR --runThreadN 20 --genomeDir datasets/test/data/ref/starIndex/ --genomeLoad LoadAndKeep --outReadsUnmapped Fastx "
