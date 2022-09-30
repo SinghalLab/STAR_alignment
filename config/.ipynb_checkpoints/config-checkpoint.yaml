@@ -1,9 +1,9 @@
-dataset:
-    Tie1: data/Tie1/
+#genome:
+    #"https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/GRCm39.genome.fa.gz"
+
+#annotations: 
+   # "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/gencode.vM30.annotation.gtf.gz"
     
-samples:
-    A: fastq_files/AS-785379-LR-61939_R1.fastq.gz
-    B: fastq_files/AS-785380-LR-61940_R1.fastq.gz  
-    C: fastq_files/AS-785381-LR-61941_R1.fastq.gz
+
     
     
