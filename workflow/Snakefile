@@ -1,9 +1,13 @@
 configfile: "STAR_preprocessing/config/config.yaml"
 
 
+SAMPLES = glob_wildcards('datasets/test/data/rawReads/{sample}.fastq.gz').sample
+print(SAMPLES)
+
+
 rule all: 
     input: 
-        "results/alignedReads/{sample}/{sample}_ReadsPerGene.out.tab"
+        expand("results/alignedReads/{sample}/{sample}_ReadsPerGene.out.tab", sample = SAMPLES)
     
     
 module generateIndex:
