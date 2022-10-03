@@ -39,6 +39,8 @@ rule generateIndex:
     output: 
         "data/ref/starIndex/genomeParameters.txt"
         
+    threads: 20
+        
     shell: 
         "STAR --runThreadN 20 --runMode genomeGenerate --genomeDir data/ref/starIndex/  "
         "--genomeFastaFiles {input.genome} --sjdbGTFfile {input.anno} --sjdbOverhang 100"
@@ -58,6 +60,8 @@ rule alignReads:
         
     params:
         outdir = "datasets/test/results/alignedReads"
+        
+    threads: 20
        
     shell: 
         "STAR --runThreadN 20 --genomeDir datasets/test/data/ref/starIndex/ --genomeLoad LoadAndKeep --outReadsUnmapped Fastx "
