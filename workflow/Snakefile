@@ -60,7 +60,7 @@ rule alignReads:
         "datasets/test/results/alignedReads/{sample}_ReadsPerGene.out.tab"
         
     params:
-        indir = "datasets/test/data/rawReads
+        indir = "datasets/test/data/rawReads",
         outdir = "datasets/test/results/alignedReads"
         
     threads: 20
@@ -69,4 +69,3 @@ rule alignReads:
         "cd datasets/test/data/rawReads; gunzip *.gz && cd ../../../../ "
         "&& STAR --runThreadN 20 --genomeDir datasets/test/data/ref/starIndex/ --outReadsUnmapped Fastx --readFilesIn {params.indir}/{wildcards.sample}.fastq "
         "--quantMode GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate"
-
