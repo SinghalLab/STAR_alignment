@@ -48,15 +48,15 @@ rule generateIndex:
 
 
 rule gunzipFiles:
-    
     input:
         reads = "datasets/test/data/rawReads/{sample}.fastq.gz"
         
     output:
-        "datasets/test/data/rawReads/{sample}.fastq
+        "datasets/test/data/rawReads/{sample}.fastq"
     
     shell:
         "cd datasets/test/data/rawReads/; gunzip *.gz"
+        
         
         
 rule alignReads:
