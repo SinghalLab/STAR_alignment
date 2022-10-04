@@ -10,7 +10,7 @@ print(SAMPLES)
 
 rule all: 
     input: 
-        expand("datasets/test/results/alignedReads/{sample}_ReadsPerGene.out.tab", sample = SAMPLES)
+        "datasets/test/results/alignedReads/{sample}_ReadsPerGene.out.tab"
 
 
 
