@@ -16,13 +16,13 @@ rule all:
 
 rule downloadGenome: 
     output: 
-        anno = "datasets/test/data/ref/GRCm39_anno.gtf",
-        genome = "datasets/test/data/ref/GRCm39.fa"
+        anno = "datasets/test/data/ref/GRCm38_anno.gtf",
+        genome = "datasets/test/data/ref/GRCm38.fa"
     
     shell: 
         "(test -d datasets/test/data/ref || mkdir datasets/test/data/ref) "
-        "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/GRCm39.genome.fa.gz -O {output.genome}.gz "
-        "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/gencode.vM30.annotation.gtf.gz -O {output.anno}.gz "
+        "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M10/GRCm38.p4.genome.fa.gz -O {output.genome}.gz "
+        "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M10/gencode.vM10.annotation.gtf.gz -O {output.anno}.gz "
         "&& cd datasets/test/data/ref; gunzip *.gz"
     
 
@@ -32,16 +32,16 @@ rule generateIndex:
         "envs/STAR.yaml"
     
     input:
-        genome = "datasets/test/data/ref/GRCm39.fa",
-        anno = "datasets/test/data/ref/GRCm39_anno.gtf"
+        genome = "datasets/test/data/ref/GRCm38.fa",
+        anno = "datasets/test/data/ref/GRCm38_anno.gtf"
     
     output: 
-        "datasets/test/data/ref/starIndex/genomeParameters.txt"
+        "datasets/test/data/ref/starIndex38/genomeParameters.txt"
         
     threads: 20
         
     shell: 
-        "STAR --runThreadN 20 --runMode genomeGenerate --genomeDir data/ref/starIndex/  "
+        "STAR --runThreadN 20 --runMode genomeGenerate --genomeDir data/ref/starIndex38/  "
         "--genomeFastaFiles {input.genome} --sjdbGTFfile {input.anno} --sjdbOverhang 100"
         
         
@@ -53,8 +53,8 @@ rule alignReads:
         
     input: 
         reads = "datasets/test/data/rawReads/{sample}.fastq.gz",
-        index = "datasets/test/data/ref/starIndex/genomeParameters.txt",
-        anno = "datasets/test/data/ref/GRCm39_anno.gtf"
+        index = "datasets/test/data/ref/starIndex38/genomeParameters.txt",
+        anno = "datasets/test/data/ref/GRCm38_anno.gtf"
        
     output:
         "datasets/test/results/alignedReads/{sample}_ReadsPerGene.out.tab"
@@ -66,6 +66,6 @@ rule alignReads:
     threads: 20
        
     shell: 
-        "gunzip datasets/test/data/rawReads/{wildcards.sample}.fastq.gz && STAR --runThreadN 20 --genomeDir datasets/test/data/ref/starIndex/ "
+        "gunzip datasets/test/data/rawReads/{wildcards.sample}.fastq.gz && STAR --runThreadN 20 --genomeDir datasets/test/data/ref/starIndex38/ "
         "--readFilesIn {params.indir}/{wildcards.sample}.fastq "
         "--quantMode GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate"
