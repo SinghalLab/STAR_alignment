@@ -45,6 +45,18 @@ rule generateIndex:
         "STAR --runThreadN 20 --runMode genomeGenerate --genomeDir data/ref/starIndex/  "
         "--genomeFastaFiles {input.genome} --sjdbGTFfile {input.anno} --sjdbOverhang 100"
         
+
+
+rule gunzipFiles:
+    
+    input:
+        reads = "datasets/test/data/rawReads/{sample}.fastq.gz"
+        
+    output:
+        "datasets/test/data/rawReads/{sample}.fastq
+    
+    shell:
+        "cd datasets/test/data/rawReads/; gunzip *.gz"
         
         
 rule alignReads:
@@ -52,7 +64,7 @@ rule alignReads:
         "envs/STAR.yaml"
         
     input: 
-        reads = "datasets/test/data/rawReads/{sample}.fastq.gz",
+        reads = "datasets/test/data/rawReads/{sample}.fastq",
         index = "datasets/test/data/ref/starIndex/genomeParameters.txt",
         anno = "datasets/test/data/ref/GRCm39_anno.gtf"
        
@@ -66,6 +78,6 @@ rule alignReads:
     threads: 20
        
     shell: 
-        "cd datasets/test/data/rawReads; gunzip *.gz && cd ../../../../ "
-        "&& STAR --runThreadN 20 --genomeDir datasets/test/data/ref/starIndex/ --readFilesIn {params.indir}/{wildcards.sample}.fastq "
-        "--quantMode GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate"
+        "STAR --runThreadN 20 --genomeDir datasets/test/data/ref/starIndex/ --readFilesIn {params.indir}/{wildcards.sample}.fastq "
+        "--quantMode GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate "
+        "&& gzip {params.indir}/{wildcards.sample}.fastq && rm {params.indir}/{wildcards.sample}.fastq"
