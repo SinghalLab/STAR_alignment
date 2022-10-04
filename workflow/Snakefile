@@ -66,5 +66,5 @@ rule alignReads:
     threads: 20
        
     shell: 
-        "STAR --runThreadN 20 --genomeDir datasets/test/data/ref/starIndex/ --readFilesIn {params.indir}/{wildcards.sample}.fastq --readFilesCommand zcat"
+        "STAR --runThreadN 20 --genomeDir datasets/test/data/ref/starIndex/ --readFilesIn {params.indir}/{wildcards.sample}.fastq.gz --readFilesCommand zcat"
         "--quantMode GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate"
