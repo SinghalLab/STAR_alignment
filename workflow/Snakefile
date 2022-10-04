@@ -53,7 +53,7 @@ rule alignReads:
         
     input: 
         reads = "datasets/test/data/rawReads/{sample}.fastq.gz",
-        index = "data/ref/starIndex/genomeParameters.txt"
+        index = "data/ref/starIndex/genomeParameters.txt",
         anno = "datasets/test/data/ref/GRCm39_anno.gtf"
        
     output:
