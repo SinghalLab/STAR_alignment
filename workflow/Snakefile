@@ -37,7 +37,7 @@ rule generateIndex:
         anno = "datasets/test/data/ref/GRCm39_anno.gtf"
     
     output: 
-        "data/ref/starIndex/genomeParameters.txt"
+        "datasets/test/data/ref/starIndex/genomeParameters.txt"
         
     threads: 20
         
@@ -53,7 +53,7 @@ rule alignReads:
         
     input: 
         reads = "datasets/test/data/rawReads/{sample}.fastq.gz",
-        index = "data/ref/starIndex/genomeParameters.txt",
+        index = "datasets/test/data/ref/starIndex/genomeParameters.txt",
         anno = "datasets/test/data/ref/GRCm39_anno.gtf"
        
     output:
