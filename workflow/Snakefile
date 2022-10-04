@@ -41,7 +41,7 @@ rule generateIndex:
     threads: 20
         
     shell: 
-        "STAR --runThreadN 20 --runMode genomeGenerate --genomeDir data/ref/starIndex38/  "
+        "STAR --runThreadN 20 --runMode genomeGenerate --genomeDir datasets/test/data/ref/starIndex38/  "
         "--genomeFastaFiles {input.genome} --sjdbGTFfile {input.anno} --sjdbOverhang 100"
         
         
