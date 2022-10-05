@@ -6,3 +6,6 @@ config/.ipynb_checkpoints
 .DS_Store
 workflow/.DS_Store
 workflow/envs/.DS_Store
+
+#Cache
+config/slurm/__pycache__/
