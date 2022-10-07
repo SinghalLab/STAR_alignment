@@ -1,1 +1,27 @@
 # STAR_preprocessing
+
+## Purpose 
+This pipeline can be used to align fastq files to a reference genome and count the reads for each gene using STAR. 
+In the current version reads are aligned to mm10. Generalization to follow in the near future via parameter definition in the config file. 
+
+**NOTE:** The pipeline assumes that no trimming of reads is necessary and raw read files can be directly used for alignment. 
+
+Basic alignment level QC parameters can be explored in the Log.final.out file created by STAR. If more detailed QC is required consider using an additional tool. 
+
+This pipeline is designed to be run on a SLURM managed cluster. 
+
+## Requirements
+To use this pipeline the installation of snakemake in a conda environment is required ideally created via mamba. 
+```
+conda install -n base -c conda-forge mamba
+```
+```
+mamba create -c conda-forge -c bioconda -n snakemake snakemake
+conda activate snakemake
+```
+Clone repo
+```
+git clone git@github.com:saezlab/STAR_preprocessing.git
+```
+## Workflow
+
