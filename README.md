@@ -25,3 +25,7 @@ git clone git@github.com:saezlab/STAR_preprocessing.git
 ```
 ## Workflow
 
+<img width="721" alt="Screenshot 2022-10-07 at 13 56 40" src="https://user-images.githubusercontent.com/77678482/194547641-c23577bd-33a5-4bfc-84b1-48e431ab05a7.png">
+
+
+
