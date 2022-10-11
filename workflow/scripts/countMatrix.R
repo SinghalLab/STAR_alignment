@@ -16,7 +16,7 @@ colnames(counts) <- ff
 row.names(counts) <- counts.files[[1]]$V1
 
 # Load metadata table
-meta <- read.table("data/Tie1/metadata/test_metadata.tsv", header = TRUE)
+meta <- read.table("data/Tie1/metadata/MK73_metadata.tsv", header = TRUE)
 rownames(meta) <- meta$sampleID
 meta <- meta[,-1]
 
