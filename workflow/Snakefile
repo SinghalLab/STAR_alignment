@@ -2,6 +2,8 @@ from snakemake.utils import min_version
 min_version("7.0")
 
 configfile: "STAR_preprocessing/config/config.yaml"
+    
+workdir: config['workdir']
 
 
 SAMPLES = glob_wildcards('datasets/MS136_lung/rawReads/{sample}.fastq.gz').sample
