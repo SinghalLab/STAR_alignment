@@ -9,7 +9,7 @@ workdir: config['workdir']
 
 rule all: 
     input: 
-        expand("data/{datasets}/{organs}/results/alignedReads/{sample}_ReadsPerGene.out.tab")
+        "data/{datasets}/{organs}/results/alignedReads/{sample}_ReadsPerGene.out.tab"
 
 
 
