@@ -18,9 +18,9 @@ print(K_SAMPLES)
 
 rule all: 
     input: 
-        expand("data/MS140/kidney/results/alignedReads/{sample}_ReadsPerGene.out.tab"),
-        expand("data/MS140/heart/results/alignedReads/{sample}_ReadsPerGene.out.tab"),
-        expand("data/MS140/brain/results/alignedReads/{sample}_ReadsPerGene.out.tab")
+        expand("data/MS140/kidney/results/alignedReads/{sample}_ReadsPerGene.out.tab", sample=K_SAMPLES),
+        expand("data/MS140/heart/results/alignedReads/{sample}_ReadsPerGene.out.tab", sample=H_SAMPLES),
+        expand("data/MS140/brain/results/alignedReads/{sample}_ReadsPerGene.out.tab", sample=B_SAMPLES)
 
 
 
