@@ -6,6 +6,15 @@ configfile: "STAR_preprocessing/config/config.yaml"
 workdir: config['workdir']
 
 
+DATASET = glob_wildcards('data/{dataset}.dataset')
+print(DATASET)
+
+
+rule all: 
+    input: 
+        "data/{dataset}/{organ}/results/alignedReads/{sample}_ReadsPerGene.out.tab"
+
+
 
 rule downloadGenome: 
     output: 
@@ -45,20 +54,20 @@ rule alignReads:
         "envs/STAR.yaml"
         
     input: 
-        reads = "data/MS140/{organs}/rawReads/{sample}.fastq.gz",
+        reads = "datas/{dataset}/rawReads/{sample}.fastq.gz",
         index = "ref/starIndex38/genomeParameters.txt",
         anno = "ref/GRCm38_anno.gtf"
        
     output:
-        "data/MS140/{organs}/results/alignedReads/{sample}_ReadsPerGene.out.tab"
+        "datasets/{dataset}/results/alignedReads/{sample}_ReadsPerGene.out.tab"
         
     params:
-        indir = "data/MS140/{organs}/rawReads",
-        outdir = "data/MS140/{organs}/results/alignedReads"
+        indir = "datasets/{dataset}/{organ}/rawReads",
+        outdir = "datasets/{dataset}/{organ}/results/alignedReads"
         
     threads: 20
        
     shell: 
-        "gunzip data/MS140/{wildcards.organs}/rawReads/{wildcards.sample}.fastq.gz && STAR --runThreadN 20 --genomeDir ref/starIndex38/ "
+        "gunzip data/{wildcards.dataset}/{wildcards.organ}/rawReads/{wildcards.sample}.fastq.gz && STAR --runThreadN 20 --genomeDir ref/starIndex38/ "
         "--readFilesIn {params.indir}/{wildcards.sample}.fastq "
         "--quantMode GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate"
