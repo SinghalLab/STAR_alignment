@@ -15,4 +15,4 @@ rule alignReads:
     shell: 
         "STAR --runThreadN 20 --genomeDir datasets/test/data/ref/starIndex/ --genomeLoad LoadAndKeep --outReadsUnmapped Fastx "
         "--readFilesIn {input.reads} "
-        "--readFilesCommand zcat --quantMode GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{sample}_ --outSAMtype BAM SortedByCoordinate"
+        "--readFilesCommand zcat --quantMode TranscriptomeSAM GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{sample}_ --outSAMtype BAM SortedByCoordinate"
