@@ -1,5 +1,5 @@
 workdir: 
-    "/mnt/sds-hd/sd22g004/02-Lab-Members/lorna_wessels/bulkRNAseq"
+    "/mnt/sds-hd/sd22g004/AG_AngioRhythms/02-Lab-Members/lorna_wessels/bulkRNAseq/"
 
 genome:
     "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/GRCm39.genome.fa.gz"
