@@ -18,9 +18,9 @@ print(K_SAMPLES)
 
 rule all: 
     input: 
-        expand("data/MS140/kidney/results/alignedReads/{sample}_ReadsPerGene.out.tab", sample=K_SAMPLES),
-        expand("data/MS140/heart/results/alignedReads/{sample}_ReadsPerGene.out.tab", sample=H_SAMPLES),
-        expand("data/MS140/brain/results/alignedReads/{sample}_ReadsPerGene.out.tab", sample=B_SAMPLES)
+        expand("data/MS140/kidney/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", sample=K_SAMPLES),
+        expand("data/MS140/heart/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", sample=H_SAMPLES),
+        expand("data/MS140/brain/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", sample=B_SAMPLES)
 
 
 
@@ -67,11 +67,11 @@ rule alignReads:
         anno = "ref/GRCm38_anno.gtf"
        
     output:
-        "data/{dataset}/{organ}/results/alignedReads/{sample}_ReadsPerGene.out.tab"
+        "data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab"
         
     params:
         indir = "data/{dataset}/{organ}/rawReads",
-        outdir = "data/{dataset}/{organ}/results/alignedReads"
+        outdir = "data/{dataset}/{organ}/results/alignedReads_trans"
         
     threads: 20
        
