@@ -10,10 +10,10 @@ K_SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq.gz').sampl
 print(K_SAMPLES)
 
 H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq.gz').sample
-print(K_SAMPLES)
+print(H_SAMPLES)
 
 B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq.gz').sample
-print(K_SAMPLES)
+print(B_SAMPLES)
 
 
 rule all: 
