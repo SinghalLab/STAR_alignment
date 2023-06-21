@@ -6,13 +6,13 @@ configfile: "STAR_preprocessing/config/config.yaml"
 workdir: config['workdir']
 
 
-K_SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq.gz')
+K_SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq')
 print(K_SAMPLES)
 
-H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq.gz')
+H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq')
 print(H_SAMPLES)
 
-B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq.gz')
+B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq')
 print(B_SAMPLES)
 
 
@@ -76,6 +76,6 @@ rule alignReads:
     threads: 20
        
     shell: 
-        "gunzip data/{wildcards.dataset}/{wildcards.organ}/rawReads/{wildcards.sample}.fastq.gz && STAR --runThreadN 20 --genomeDir ref/starIndex38/ "
+        "STAR --runThreadN 20 --genomeDir ref/starIndex38/ "
         "--readFilesIn {params.indir}/{wildcards.sample}.fastq "
         "--quantMode TranscriptomeSAM GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate"
