@@ -72,8 +72,8 @@ rule alignReads:
        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=B_SAMPLES, organ=['brain'])
 
     params:
-        indir = "data/{dataset}/{organ}/rawReads",
-        outdir = "data/{dataset}/{organ}/results/alignedReads_trans"
+        indir = "data/MS140/brain/rawReads",
+        outdir = "data/MS140/brain/results/alignedReads_trans"
         
     threads: 20
        
