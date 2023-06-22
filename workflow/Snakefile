@@ -64,7 +64,7 @@ rule alignReads:
         anno = "ref/GRCm38_anno.gtf"
        
     output:
-        "data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset=['MS140'], organ = ['heart'], sample = H_SAMPLES)
+        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset=['MS140'], organ = ['heart'], sample = H_SAMPLES)
 
     params:
         indir = "data/{dataset}/{organ}/rawReads",
