@@ -18,7 +18,7 @@ print(B_SAMPLES)
 
 rule all: 
     input: 
-        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = ['MS140'] sample=H_SAMPLES, organ=['heart'])
+        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = ['MS140'], sample=H_SAMPLES, organ=['heart'])
 
 
 rule downloadGenome: 
