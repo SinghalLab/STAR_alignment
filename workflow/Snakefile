@@ -18,9 +18,7 @@ print(B_SAMPLES)
 
 rule all: 
     input: 
-        expand("data/MS140/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", sample=K_SAMPLES, organ=['kidney']),
-        expand("data/MS140/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", sample=H_SAMPLES, organ=['heart']),
-        expand("data/MS140/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", sample=B_SAMPLES, organ=['brain'])
+        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = ['MS140'] sample=H_SAMPLES, organ=['heart']),
 
 
 
@@ -67,7 +65,7 @@ rule alignReads:
         anno = "ref/GRCm38_anno.gtf"
        
     output:
-        "data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab"
+        "data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset=['MS140'], organ = ['heart'], sample = H_SAMPLES)
         
     params:
         indir = "data/{dataset}/{organ}/rawReads",
