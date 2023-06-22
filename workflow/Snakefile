@@ -11,19 +11,19 @@ DATASET = ['MS140']
 #ORGANS = ['lung']
 ORGANS = ['brain', 'heart', 'kidney']
 
-B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq').sample
-print(B_SAMPLES)
+#B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq').sample
+#print(B_SAMPLES)
 
 #K_SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq')
 #print(K_SAMPLES)
 
-#H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq')
-#print(H_SAMPLES)
+H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq')
+print(H_SAMPLES)
 
 
 rule all: 
     input: 
-        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=B_SAMPLES, organ=['brain'])
+        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=H_SAMPLES, organ=['heart'])
 
 
 rule downloadGenome: 
@@ -64,12 +64,12 @@ rule alignReads:
         "envs/STAR.yaml"
         
     input: 
-        reads = expand("data/MS140/brain/rawReads/{{sample}}.fastq", sample = B_SAMPLES),
+        reads = expand("data/MS140/heart/rawReads/{{sample}}.fastq", sample = B_SAMPLES),
         index = "ref/starIndex38/genomeParameters.txt",
         anno = "ref/GRCm38_anno.gtf"
        
     output:
-       expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}_ReadsPerGene.out.tab", dataset = DATASET, sample=B_SAMPLES, organ=['brain'])
+       expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}_ReadsPerGene.out.tab", dataset = DATASET, sample=H_SAMPLES, organ=['heart'])
 
     params:
         indir = "data/MS140/brain/rawReads",
