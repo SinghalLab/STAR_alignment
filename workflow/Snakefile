@@ -11,7 +11,7 @@ DATASET = ['MS140']
 #ORGANS = ['lung']
 ORGANS = ['brain', 'heart', 'kidney']
 
-B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq')
+B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq').sample
 print(B_SAMPLES)
 
 #K_SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq')
