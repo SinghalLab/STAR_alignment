@@ -64,7 +64,7 @@ rule alignReads:
         "envs/STAR.yaml"
         
     input: 
-        reads = "data/MS140/brain/rawReads/{sample}.fastq",
+        reads = expand("data/MS140/brain/rawReads/{sample}.fastq", sample = B_SAMPLES),
         index = "ref/starIndex38/genomeParameters.txt",
         anno = "ref/GRCm38_anno.gtf"
        
