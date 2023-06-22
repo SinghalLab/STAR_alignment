@@ -23,7 +23,7 @@ print(B_SAMPLES)
 
 rule all: 
     input: 
-        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = ['MS140'], sample=B_SAMPLES, organ=['brain'])
+        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=B_SAMPLES, organ=['brain'])
 
 
 rule downloadGenome: 
@@ -64,12 +64,12 @@ rule alignReads:
         "envs/STAR.yaml"
         
     input: 
-        reads = "data/{dataset}/{organ}/rawReads/{sample}.fastq",
+        reads = "data/MS140/{organ}/rawReads/{sample}.fastq",
         index = "ref/starIndex38/genomeParameters.txt",
         anno = "ref/GRCm38_anno.gtf"
        
     output:
-       expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = ['MS140'], sample=B_SAMPLES, organ=['brain'])
+       expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=B_SAMPLES, organ=['brain'])
 
     params:
         indir = "data/{dataset}/{organ}/rawReads",
