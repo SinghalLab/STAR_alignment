@@ -80,4 +80,4 @@ rule alignReads:
     shell: 
         "STAR --runThreadN 20 --genomeDir ref/starIndex38/ "
         "--readFilesIn {params.indir}/{wildcards.sample}.fastq "
-        "--quantMode TranscriptomeSAM GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate"
+        "--quantMode TranscriptomeSAM GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate --outSAMstrandField intronMotif"
