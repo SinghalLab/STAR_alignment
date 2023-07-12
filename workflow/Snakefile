@@ -6,24 +6,29 @@ configfile: "STAR_preprocessing/config/config.yaml"
 workdir: config['workdir']
 
 #DATASET = ['MS136']
-DATASET = ['MS140']
+#DATASET = ['MS140']
+DATASET = ['MS150']
 
 #ORGANS = ['lung']
-ORGANS = ['brain', 'heart', 'kidney']
+#ORGANS = ['brain', 'heart', 'kidney']
+ORGANS = ['aging']
 
 #B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq').sample
 #print(B_SAMPLES)
 
-K_SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq').sample
+#K_SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq').sample
 print(K_SAMPLES)
 
 #H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq').sample
 #print(H_SAMPLES)
 
+A_SAMPLES = glob_wildcards('data/MS150/aging/rawReads/{sample}.fastq').sample
+print(A_SAMPLES)
+
 
 rule all: 
     input: 
-        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=K_SAMPLES, organ=['kidney'])
+        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=A_SAMPLES, organ=ORGANS)
 
 
 rule downloadGenome: 
@@ -64,16 +69,16 @@ rule alignReads:
         "envs/STAR.yaml"
         
     input: 
-        reads = expand("data/MS140/kidney/rawReads/{{sample}}.fastq", sample = K_SAMPLES),
+        reads = expand("data/MS150/aging/rawReads/{{sample}}.fastq", sample = A_SAMPLES),
         index = "ref/starIndex38/genomeParameters.txt",
         anno = "ref/GRCm38_anno.gtf"
        
     output:
-       expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}_ReadsPerGene.out.tab", dataset = DATASET, sample=K_SAMPLES, organ=['kidney'])
+       expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}_ReadsPerGene.out.tab", dataset = DATASET, sample=A_SAMPLES, organ=['aging'])
 
     params:
-        indir = "data/MS140/kidney/rawReads",
-        outdir = "data/MS140/kidney/results/alignedReads_trans"
+        indir = "data/MS150/aging/rawReads",
+        outdir = "data/MS150/aging/results/alignedReads_trans"
         
     threads: 20
        
