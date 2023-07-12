@@ -22,10 +22,49 @@ ORGANS = ['aging']
 #H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq').sample
 #print(H_SAMPLES)
 
-A_SAMPLES = glob_wildcards('data/MS150/aging/rawReads/{sample}.fastq').sample
+A_SAMPLES = glob_wildcards('data/MS150/aging/rawReads/{sample}.fastq.gz').sample
 print(A_SAMPLES)
 
-   
+#-----------------------------------------------------------------------------
+
+rule all: 
+    input:     
+        expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}_ReadsPerGene.out.tab", dataset = DATASET, sample=A_SAMPLES, organ=['aging'])
+
+#-------------------------------------------------------------------------------
+
+rule downloadGenome: 
+    output: 
+        anno = "ref/GRCm38_anno.gtf",
+        genome = "ref/GRCm38.fa"
+    
+    shell: 
+        "(test -d ref || mkdir ref) "
+        "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M10/GRCm38.p4.genome.fa.gz -O {output.genome}.gz "
+        "&& wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M10/gencode.vM10.annotation.gtf.gz -O {output.anno}.gz "
+        "&& cd ref; gunzip *.gz"
+    
+
+
+rule generateIndex:
+    conda:
+        "envs/STAR.yaml"
+    
+    input:
+        genome = "ref/GRCm38.fa",
+        anno = "ref/GRCm38_anno.gtf"
+    
+    output: 
+        "ref/starIndex38/genomeParameters.txt"
+        
+    threads: 20
+        
+    shell: 
+        "STAR --runThreadN 20 --runMode genomeGenerate --genomeDir ref/starIndex38/  "
+        "--genomeFastaFiles {input.genome} --sjdbGTFfile {input.anno} --sjdbOverhang 100"
+
+
+#---------------------------------------------------------------------------------------
         
 rule alignReads:
     conda:
