@@ -17,7 +17,7 @@ ORGANS = ['aging']
 #print(B_SAMPLES)
 
 #K_SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq').sample
-print(K_SAMPLES)
+#print(K_SAMPLES)
 
 #H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq').sample
 #print(H_SAMPLES)
