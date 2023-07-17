@@ -39,7 +39,7 @@ rule all:
 
 rule alignReads:
     conda:
-        "../envs/STAR.yaml"
+        "envs/STAR.yaml"
         
     input: 
         reads = expand("data/MS136/lung/rawReads/{{sample}}.fastq.gz", sample = SAMPLES),
@@ -63,7 +63,7 @@ rule alignReads:
 #-------------------------------------------------------------------------------
 
 rule gzipFastqs:
-    "../envs/STAR.yaml"
+    "envs/STAR.yaml"
 
     input: 
         fastqs = "data/MS136/lung/rawReads/"
