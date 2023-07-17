@@ -5,7 +5,7 @@ rule gzipFastqs:
         fastqs = "data/{dataset}/aging/rawReads/"
 
     output: 
-        gzipped = expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}.fastq.gz", dataset = DATASET, sample=A_SAMPLES, organ=['aging'])
+        gzipped = expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}.fastq.gz", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
 
     threads: 20
 
