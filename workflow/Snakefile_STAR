@@ -42,7 +42,7 @@ rule alignReads:
         "../envs/STAR.yaml"
         
     input: 
-        reads = expand("data/MS150/aging/rawReads/{{sample}}.fastq.gz", sample = SAMPLES),
+        reads = expand("data/MS136/lung/rawReads/{{sample}}.fastq.gz", sample = SAMPLES),
         index = "ref/starIndex38/genomeParameters.txt",
         anno = "ref/GRCm38_anno.gtf"
        
@@ -50,8 +50,8 @@ rule alignReads:
        expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}_ReadsPerGene.out.tab", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
 
     params:
-        indir = "data/MS150/aging/rawReads",
-        outdir = "data/MS150/aging/results/alignedReads_trans"
+        indir = "data/MS136/lung/rawReads",
+        outdir = "data/MS136/lung/results/alignedReads_trans"
         
     threads: 20
        
