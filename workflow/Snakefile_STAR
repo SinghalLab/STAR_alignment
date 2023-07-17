@@ -66,7 +66,7 @@ rule gzipFastqs:
     "../envs/STAR.yaml"
 
     input: 
-        fastqs = "data/{dataset}/aging/rawReads/"
+        fastqs = "data/{dataset}/{organ}/rawReads/"
 
     output: 
         gzipped = expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}.fastq.gz", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
