@@ -6,16 +6,19 @@ configfile: "STAR_preprocessing/config/config.yaml"
     
 workdir: config['workdir']
 
-#DATASET = ['MS136']
+DATASET = ['MS136']
 #DATASET = ['MS140']
-DATASET = ['MS150']
+#DATASET = ['MS150']
 
-#ORGANS = ['lung']
+ORGANS = ['lung']
 #ORGANS = ['brain', 'heart', 'kidney']
-ORGANS = ['aging']
+#ORGANS = ['aging']
+
+SAMPLES = glob_wildcards('data/MS136/lung/rawReads/{sample}.fastq').sample
+print(L_SAMPLES)
 
 #B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq').sample
-#print(B_SAMPLES)
+#print(SAMPLES)
 
 #K_SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq').sample
 #print(K_SAMPLES)
@@ -23,14 +26,14 @@ ORGANS = ['aging']
 #H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq').sample
 #print(H_SAMPLES)
 
-A_SAMPLES = glob_wildcards('data/MS150/aging/rawReads/{sample}.fastq.gz').sample
-print(A_SAMPLES)
+#A_SAMPLES = glob_wildcards('data/MS150/aging/rawReads/{sample}.fastq.gz').sample
+#print(A_SAMPLES)
 
 #-----------------------------------------------------------------------------
 
 rule all: 
     input:     
-        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=A_SAMPLES, organ=['aging'])
+        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
 
 #-------------------------------------------------------------------------------
 
