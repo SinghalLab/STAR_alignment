@@ -33,7 +33,7 @@ print(SAMPLES)
 
 rule all: 
     input:     
-        expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}.fastq.gz", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
+        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}.fastq.gz", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
 
 #-------------------------------------------------------------------------------
 
