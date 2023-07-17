@@ -14,7 +14,7 @@ ORGANS = ['lung']
 #ORGANS = ['brain', 'heart', 'kidney']
 #ORGANS = ['aging']
 
-SAMPLES = glob_wildcards('data/MS136/lung/rawReads/{sample}.fastq').sample
+SAMPLES = glob_wildcards('data/MS136/lung/rawReads/{sample}.fastq.gz').sample
 print(SAMPLES)
 
 #B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq').sample
@@ -33,7 +33,7 @@ print(SAMPLES)
 
 rule all: 
     input:     
-        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
+        expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}.fastq.gz", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
 
 #-------------------------------------------------------------------------------
 
