@@ -43,7 +43,7 @@ rule generateGTF:
     threads: 20
        
     shell: 
-        "stringtie {input.reads} -G {input.anno} -o {output.gtf} -p 20"
+        "stringtie {input.reads} -G {input.guide_anno} -o {output.gtf} -p 20"
 
 #-----------------------------------------------------------------------------------------------
 
