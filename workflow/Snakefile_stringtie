@@ -96,5 +96,5 @@ rule count:
     threads: 20
        
     shell: 
-        "mkdir data/MS150/aging/results/stringtie/ballgown_input/ && "
-        "stringtie {input.reads} -b data/MS150/aging/results/stringtie/ballgown_input/ -e -G {input.merged_gtf} -o {output.gtf} -p 20"
+        "mkdir data/MS150/aging/results/ballgown_input/ && "
+        "stringtie {input.reads} -b data/MS150/aging/results/ballgown_input/ -e -G {input.merged_gtf} -o {output.gtf} -p 20"
