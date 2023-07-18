@@ -24,7 +24,7 @@ print(SAMPLES)
 
 rule all: 
     input:     
-        expand("data/{dataset}/{organ}/results/stringtie/{sample}_out.gtf", dataset = DATASET, sample = SAMPLES, organ = ORGANS)
+        expand("data/{dataset}/{organ}/results/stringtie/{{sample}}.gtf", dataset = DATASET, sample = SAMPLES, organ = ORGANS
 
 #-------------------------------------------------------------------------------
 
