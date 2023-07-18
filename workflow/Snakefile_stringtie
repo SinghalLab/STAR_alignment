@@ -24,7 +24,7 @@ print(SAMPLES)
 
 rule all: 
     input:     
-        "data/{dataset}/{organ}/results/stringtie_merge/merged.gtf"
+        "data/MS150/aging/results/stringtie_merge/merged.gtf"
 
 #-------------------------------------------------------------------------------
 
