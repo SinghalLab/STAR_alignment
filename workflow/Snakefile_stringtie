@@ -58,7 +58,7 @@ rule getList:
         gtf_list = "data/{dataset}/{organ}/results/stringtie/gtf_list.txt"
 
     shell:
-        "ls -d ${input.gtf}/* > gtf_list.txt"
+        "cd {input.gtf} && ls -d $PWD/* > gtf_list.txt"
 
 #-----------------------------------------------------------------------------------------------
 
