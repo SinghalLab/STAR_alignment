@@ -75,11 +75,11 @@ rule count:
         merged_gtf = "data/{dataset}/{organ}/results/stringtie/merged.gtf"
        
     output:
-       ballgown_files = directory("data/{dataset}/{organ}/results/stringtie/ballgown_input"),
        gtf = expand("data/{dataset}/{organ}/results/stringtie/{{sample}}_out.gtf", dataset = DATASET, sample=SAMPLES, organ = ORGANS)
 
         
     threads: 20
        
     shell: 
-        "stringtie {input.reads} -B {output.ballgown_files} -e -G {input.anno} -o {output.gtf} -p 20"
+        "mkdir data/MS150/aging/results/stringtie/ballgown_input/ && "
+        "stringtie {input.reads} -B data/MS150/aging/results/stringtie/ballgown_input/ -e -G {input.anno} -o {output.gtf} -p 20"
