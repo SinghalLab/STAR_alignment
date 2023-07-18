@@ -27,7 +27,7 @@ print(SAMPLES)
 
 rule all: 
     input:     
-        expand("data/MS136/lung/results/stringtie/{sample}_out.gtf", sample=SAMPLES)
+        expand("data/{dataset}/{organ}/results/stringtie/{{sample}}.gtf", dataset = DATASET, sample = SAMPLES, organ = ORGANS)
 
 #-------------------------------------------------------------------------------
 
