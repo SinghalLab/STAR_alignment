@@ -62,7 +62,7 @@ rule mergeGTFs:
     threads: 20
        
     shell: 
-        "stringtie --merge -G {input.guide_anno} -o {output.gtf} -p 20 echo $(find {input.gtf} -type f)"
+        "stringtie --merge -G {input.guide_anno} -o {output.merged_gtf} -p 20 echo $(find {input.gtf} -type f)"
 
 #-----------------------------------------------------------------------------------------------
 
