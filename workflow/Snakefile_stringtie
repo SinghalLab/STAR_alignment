@@ -97,4 +97,4 @@ rule count:
        
     shell: 
         "mkdir data/MS150/aging/results/stringtie/ballgown_input/ && "
-        "stringtie {input.reads} -B data/MS150/aging/results/stringtie/ballgown_input/ -e -G {input.merged_gtf} -o {output.gtf} -p 20"
+        "stringtie {input.reads} -b data/MS150/aging/results/stringtie/ballgown_input/ -e -G {input.merged_gtf} -o {output.gtf} -p 20"
