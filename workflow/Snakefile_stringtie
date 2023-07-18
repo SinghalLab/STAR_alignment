@@ -24,7 +24,7 @@ print(SAMPLES)
 
 rule all: 
     input:     
-        "data/MS150/aging/results/stringtie_merge/merged.gtf"
+        expand("data/MS150/aging/results/stringtie/{sample}_out.gtf", sample=SAMPLES)
 
 #-------------------------------------------------------------------------------
 
@@ -87,14 +87,14 @@ rule count:
         
     input: 
         reads = expand("data/MS150/aging/results/alignedReads_trans/{{sample}}_Aligned.sortedByCoord.out.bam", sample = SAMPLES),
-        merged_gtf = "data/MS150/aging/results/stringtie/merged.gtf"
+        merged_gtf = "data/{dataset}/{organ}/results/stringtie_merge/merged.gtf"
        
     output:
-       gtf = expand("data/MS150/aging/results/stringtie/{{sample}}_out.gtf", sample=SAMPLES)
+       gtf = expand("data/{dataset}/{organ}/results/stringtie/{{sample}}_out.gtf", sample=SAMPLES)
 
         
     threads: 20
        
     shell: 
         "mkdir data/MS150/aging/results/stringtie/ballgown_input/ && "
-        "stringtie {input.reads} -B data/MS150/aging/results/stringtie/ballgown_input/ -e -G {input.anno} -o {output.gtf} -p 20"
+        "stringtie {input.reads} -B data/MS150/aging/results/stringtie/ballgown_input/ -e -G {input.merged_gtf} -o {output.gtf} -p 20"
