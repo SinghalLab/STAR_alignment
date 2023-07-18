@@ -49,7 +49,7 @@ rule generateGTF:
 
 rule getList:
     conda: 
-        "evns/stringtie.yaml"
+        "envs/stringtie.yaml"
 
     input:
         gtf = "data/{dataset}/{organ}/results/stringtie/"
