@@ -90,7 +90,7 @@ rule count:
         merged_gtf = "data/{dataset}/{organ}/results/stringtie_merge/merged.gtf"
        
     output:
-       gtf = expand("data/{dataset}/{organ}/results/stringtie/{{sample}}_out.gtf", sample=SAMPLES)
+       gtf = expand("data/{dataset}/{organ}/results/stringtie/{{sample}}_out.gtf", sample=SAMPLES, dataset=DATASET, organ=ORGANS)
 
         
     threads: 20
