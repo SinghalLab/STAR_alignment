@@ -47,6 +47,21 @@ rule generateGTF:
 
 #-----------------------------------------------------------------------------------------------
 
+rule getList:
+    conda: 
+        "evns/stringtie.yaml"
+
+    input:
+        gtf = "data/{dataset}/{organ}/results/stringtie/"
+
+    output:
+        gtf_list = "data/{dataset}/{organ}/results/stringtie/gtf_list.txt"
+
+    shell:
+        " ls -d {input.gtf}* > gtf_list.txt"
+
+#-----------------------------------------------------------------------------------------------
+
 rule mergeGTFs:
     conda:
         "envs/stringtie.yaml"
