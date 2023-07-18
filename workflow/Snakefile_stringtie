@@ -5,26 +5,29 @@ configfile: "STAR_preprocessing/config/config.yaml"
     
 workdir: config['workdir']
 
-#DATASET = ['MS136']
+DATASET = ['MS136']
 #DATASET = ['MS140']
-DATASET = ['MS150']
+#DATASET = ['MS150']
 
-#ORGANS = ['lung']
+ORGANS = ['lung']
 #ORGANS = ['kidney']
-ORGANS = ['aging']
+#ORGANS = ['aging']
 
 
 #SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq').sample
 #print(SAMPLES)
 
-SAMPLES = glob_wildcards('data/MS150/aging/results/alignedReads_trans/{sample}_Aligned.sortedByCoord.out.bam').sample
+#SAMPLES = glob_wildcards('data/MS150/aging/results/alignedReads_trans/{sample}_Aligned.sortedByCoord.out.bam').sample
+#print(SAMPLES)
+
+SAMPLES = glob_wildcards('data/MS136/lung/results/alignedReads_trans/{sample}_Aligned.sortedByCoord.out.bam').sample
 print(SAMPLES)
 
 #-----------------------------------------------------------------------------
 
 rule all: 
     input:     
-        expand("data/MS150/aging/results/stringtie/{sample}_out.gtf", sample=SAMPLES)
+        expand("data/MS136/lung/results/stringtie/{sample}_out.gtf", sample=SAMPLES)
 
 #-------------------------------------------------------------------------------
 
@@ -33,7 +36,7 @@ rule generateGTF:
         "envs/stringtie.yaml"
         
     input: 
-        reads = expand("data/MS150/aging/results/alignedReads_trans/{{sample}}_Aligned.sortedByCoord.out.bam", sample = SAMPLES),
+        reads = expand("data/MS136/lung/results/alignedReads_trans/{{sample}}_Aligned.sortedByCoord.out.bam", sample = SAMPLES),
         guide_anno = "ref/GRCm38_anno.gtf"
        
     output:
@@ -86,14 +89,14 @@ rule count:
         "envs/stringtie.yaml"
         
     input: 
-        reads = expand("data/MS150/aging/results/alignedReads_trans/{{sample}}_Aligned.sortedByCoord.out.bam", sample = SAMPLES),
-        merged_gtf = "data/MS150/aging/results/stringtie_merge/merged.gtf"
+        reads = expand("data/MS136/lung/results/alignedReads_trans/{{sample}}_Aligned.sortedByCoord.out.bam", sample = SAMPLES),
+        merged_gtf = "data/MS136/lung/results/stringtie_merge/merged.gtf"
        
     output:
-       gtf = expand("data/MS150/aging/results/stringtie/{{sample}}_out.gtf", sample=SAMPLES)
+       gtf = expand("data/MS136/lung/results/stringtie/{{sample}}_out.gtf", sample=SAMPLES)
 
         
     threads: 20
        
     shell: 
-        "mkdir data/MS150/aging/results/ballgown_{wildcards.sample}/ && stringtie {input.reads} -b data/MS150/aging/results/ballgown_input/ -e -G {input.merged_gtf} -o {output.gtf} -p 20"
+        "mkdir data/MS136/lung/results/ballgown_{wildcards.sample}/ && stringtie {input.reads} -b data/MS136/lung/results/ballgown_input/ -e -G {input.merged_gtf} -o {output.gtf} -p 20"
