@@ -77,7 +77,7 @@ rule mergeGTFs:
     threads: 20
        
     shell: 
-        "stringtie --merge -G {input.guide_anno} -o {output.merged_gtf} -p 20 {input.gtf_list}"
+        "stringtie --merge -G {input.guide_anno} -o {output.merged_gtf} -p 20 {input.gtf_list} && mkdir data/MS150/aging/results/ballgown_input/"
 
 #-----------------------------------------------------------------------------------------------
 
@@ -96,5 +96,4 @@ rule count:
     threads: 20
        
     shell: 
-        "mkdir data/MS150/aging/results/ballgown_input/ && "
         "stringtie {input.reads} -b data/MS150/aging/results/ballgown_input/ -e -G {input.merged_gtf} -o {output.gtf} -p 20"
