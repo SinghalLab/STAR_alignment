@@ -24,7 +24,7 @@ print(SAMPLES)
 
 rule all: 
     input:     
-        "data/MS150/aging/results/stringtie_merge/merged.gtf"
+        "data/MS150/aging/results/stringtie/gtf_list.txt"
 
 #-------------------------------------------------------------------------------
 
