@@ -24,7 +24,7 @@ print(SAMPLES)
 
 rule all: 
     input:     
-        expand("data/{dataset}/{organ}/results/stringtie/{sample}.gtf", dataset = DATASET, sample = SAMPLES, organ = ORGANS)
+        "data/{dataset}/{organ}/results/stringtie_merge/merged.gtf"
 
 #-------------------------------------------------------------------------------
 
@@ -56,13 +56,13 @@ rule mergeGTFs:
         guide_anno = "ref/GRCm38_anno.gtf"
        
     output:
-       merged_gtf = "data/{dataset}/{organ}/results/stringtie/merged.gtf"
+       merged_gtf = "data/{dataset}/{organ}/results/stringtie_merge/merged.gtf"
 
         
     threads: 20
        
     shell: 
-        "stringtie --merge -G {input.anno} -o {output.gtf} -p 20 echo $(find {input.gtf} -type f)"
+        "stringtie --merge -G {input.guide_anno} -o {output.gtf} -p 20 echo $(find {input.gtf} -type f)"
 
 #-----------------------------------------------------------------------------------------------
 
