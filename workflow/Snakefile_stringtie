@@ -94,7 +94,7 @@ rule count:
        
     output:
        gtf = expand("data/MS140/kidney/results/stringtie/{{sample}}_out.gtf", sample=SAMPLES),
-       ballgown = directory(expand("data/MS140/kidney/results/ballgown_{{sample}}/"), sample=SAMPLES)
+       ballgown = directory(expand("data/MS140/kidney/results/ballgown_{{sample}}/", sample=SAMPLES))
 
         
     threads: 20
