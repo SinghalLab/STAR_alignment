@@ -21,7 +21,7 @@ print(SAMPLES)
 #print(SAMPLES)
 
 SAMPLES = glob_wildcards('data/MS136/lung/results/alignedReads_trans/{sample}_Aligned.sortedByCoord.out.bam').sample
-#print(SAMPLES)
+print(SAMPLES)
 
 #-----------------------------------------------------------------------------
 
