@@ -27,7 +27,7 @@ print(SAMPLES)
 
 rule all: 
     input:     
-        expand("data/MS140/kidney/results/ballgown_{sample}/e2t.ctab", sample=SAMPLES)
+        expand("data/MS140/kidney/results/ballgown_{sample}/", sample=SAMPLES)
 
 #-------------------------------------------------------------------------------
 
@@ -94,10 +94,10 @@ rule count:
        
     output:
        gtf = expand("data/MS140/kidney/results/stringtie/{{sample}}_out.gtf", sample=SAMPLES),
-       ballgown = expand("data/MS140/kidney/results/ballgown_{{sample}}/e2t.ctab", sample=SAMPLES)
+       ballgown = expand("data/MS140/kidney/results/ballgown_{{sample}}/", sample=SAMPLES)
 
         
     threads: 20
        
     shell: 
-        "mkdir data/MS140/kidney/results/ballgown_{wildcards.sample}/ && stringtie {input.reads} -b data/MS140/kidney/results/ballgown_{wildcards.sample}/ -e -G {input.merged_gtf} -o {output.gtf} -p 20"
+        "stringtie {input.reads} -b {output.ballgown} -e -G {input.merged_gtf} -o {output.gtf} -p 20"
