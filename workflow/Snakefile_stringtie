@@ -93,6 +93,7 @@ rule count:
         merged_gtf = "data/MS140/kidney/results/stringtie_merge/merged.gtf"
        
     output:
+       ballgown = expand("data/MS140/kidney/results/stringtie/{{sample}}_out.gtf, sample=SAMPLES),
        ballgown = expand("data/MS140/kidney/results/ballgown_{{sample}}/e2t.ctab", sample=SAMPLES)
 
         
