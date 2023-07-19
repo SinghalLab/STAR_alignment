@@ -15,7 +15,7 @@ ORGANS = ['lung']
 
 
 #SAMPLES = glob_wildcards('data/MS140/kidney/results/alignedReads_trans/{sample}_Aligned.sortedByCoord.out.bam').sample
-print(SAMPLES)
+#print(SAMPLES)
 
 #SAMPLES = glob_wildcards('data/MS150/aging/results/alignedReads_trans/{sample}_Aligned.sortedByCoord.out.bam').sample
 #print(SAMPLES)
