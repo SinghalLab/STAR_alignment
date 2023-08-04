@@ -7,12 +7,14 @@ configfile: "STAR_preprocessing/config/config.yaml"
 workdir: config['workdir']
 
 #DATASET = ['MS136']
-DATASET = ['MS140']
+#DATASET = ['MS140']
 #DATASET = ['MS150']
+DATASET = ['MS151']
 
 #ORGANS = ['lung']
-ORGANS = ['kidney']
+#ORGANS = ['kidney']
 #ORGANS = ['aging']
+ORGANS = ['liver']
 
 #SAMPLES = glob_wildcards('data/MS136/lung/rawReads/{sample}.fastq.gz').sample
 #print(SAMPLES)
@@ -20,14 +22,17 @@ ORGANS = ['kidney']
 #B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq.gz').sample
 #print(SAMPLES)
 
-SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq.gz').sample
-print(SAMPLES)
+#SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq.gz').sample
+#print(SAMPLES)
 
 #H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq.gz').sample
 #print(H_SAMPLES)
 
 #A_SAMPLES = glob_wildcards('data/MS150/aging/rawReads/{sample}.fastq.gz').sample
 #print(A_SAMPLES)
+
+SAMPLES = glob_wildcards('data/MS151/liver/rawReads/{sample}.fastq.gz').sample
+print(SAMPLES)
 
 #-----------------------------------------------------------------------------
 
@@ -42,7 +47,7 @@ rule alignReads:
         "envs/STAR.yaml"
         
     input: 
-        reads = expand("data/MS140/kidney/rawReads/{{sample}}.fastq.gz", sample = SAMPLES),
+        reads = expand("data/MS151/liver/rawReads/{{sample}}.fastq.gz", sample = SAMPLES),
         index = "ref/starIndex38/genomeParameters.txt",
         anno = "ref/GRCm38_anno.gtf"
        
@@ -50,13 +55,13 @@ rule alignReads:
        expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}_ReadsPerGene.out.tab", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
 
     params:
-        indir = "data/MS140/kidney/rawReads",
-        outdir = "data/MS140/kidney/results/alignedReads_trans"
+        indir = "data/MS151/liver/rawReads",
+        outdir = "data/MS151/liver/results/alignedReads_trans"
         
     threads: 20
        
     shell: 
-        "gunzip data/MS140/kidney/rawReads/{wildcards.sample}.fastq.gz && STAR --runThreadN 20 --genomeDir ref/starIndex38/ "
+        "gunzip data/MS151/liver/rawReads/{wildcards.sample}.fastq.gz && STAR --runThreadN 20 --genomeDir ref/starIndex38/ "
         "--readFilesIn {params.indir}/{wildcards.sample}.fastq "
         "--quantMode TranscriptomeSAM GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate --outSAMstrandField intronMotif"
 
@@ -66,7 +71,7 @@ rule gzipFastqs:
     "envs/STAR.yaml"
 
     input: 
-        fastqs = "data/MS136/lung/rawReads/"
+        fastqs = "data/MS151/liver/rawReads/"
 
     output: 
         gzipped = expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}.fastq.gz", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
