@@ -42,6 +42,25 @@ rule all:
 
 #-------------------------------------------------------------------------------
 
+
+rule generateIndex:
+    conda:
+        "../envs/STAR.yaml"
+    
+    input:
+        genome = "datasets/test/data/ref/Sus_scrofa.Sscrofa11.1.dna.toplevel.fa",
+        anno = "datasets/test/data/ref/Sus_scrofa.Sscrofa11.1.110.gtf"
+    
+    output: 
+        "data/ref/starIndex_Sscrofa/genomeParameters.txt"
+        
+    shell: 
+        "STAR --runThreadN 20 --runMode genomeGenerate --genomeDir data/ref/starIndex_Sscrofa/  "
+        "--genomeFastaFiles {input.genome} --sjdbGTFfile {input.anno} --sjdbOverhang 100"
+        
+#-------------------------------------------------------------------------------
+
+
 rule alignReads:
     conda:
         "envs/STAR.yaml"
