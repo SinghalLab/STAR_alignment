@@ -35,8 +35,8 @@ def get_index_files(wildcards):
     return [genome, anno]
 #-----------------------------------------------------------------------------
 
-rule all: 
-    input:     
+rule all:
+    input:  
         expand(DATA + "results/alignedReads/{sample}_{species}_ReadsPerGene.out.tab", sample=SAMPLES, species=SPECIES)
 
 #-------------------------------------------------------------------------------
