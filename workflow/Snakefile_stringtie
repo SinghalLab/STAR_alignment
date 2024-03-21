@@ -5,6 +5,10 @@ configfile: "STAR_preprocessing/config/config.yaml"
     
 workdir: config['workdir']
 
+DATASET = config['dataset']
+ORGANS = config['organs']
+
+
 #DATASET = ['MS136']
 #DATASET = ['MS140']
 DATASET = ['MS150']

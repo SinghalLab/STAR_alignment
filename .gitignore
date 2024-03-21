@@ -9,3 +9,11 @@ workflow/envs/.DS_Store
 
 #Cache
 config/slurm/__pycache__/
+
+
+#VS Code
+.vscode/
+
+
+# Snakemake
+.snakemake/

@@ -2,81 +2,85 @@
 from snakemake.utils import min_version
 min_version("7.0")
 
-configfile: "STAR_preprocessing/config/config.yaml"
+configfile: "config/config.yaml"
     
 workdir: config['workdir']
 
-#DATASET = ['MS136']
-#DATASET = ['MS140']
-#DATASET = ['MS150']
-DATASET = ['MS151']
+# Pull variables from configfile 
+#----------------------------------------------------------
 
-#ORGANS = ['lung']
-#ORGANS = ['kidney']
-#ORGANS = ['aging']
-ORGANS = ['liver']
+DATA = config['path_data']
+print(DATA)
 
-#SAMPLES = glob_wildcards('data/MS136/lung/rawReads/{sample}.fastq.gz').sample
-#print(SAMPLES)
+SPECIES = config['species']
+print(SPECIES)
 
-#B_SAMPLES = glob_wildcards('data/MS140/brain/rawReads/{sample}.fastq.gz').sample
-#print(SAMPLES)
-
-#SAMPLES = glob_wildcards('data/MS140/kidney/rawReads/{sample}.fastq.gz').sample
-#print(SAMPLES)
-
-#H_SAMPLES = glob_wildcards('data/MS140/heart/rawReads/{sample}.fastq.gz').sample
-#print(H_SAMPLES)
-
-#A_SAMPLES = glob_wildcards('data/MS150/aging/rawReads/{sample}.fastq.gz').sample
-#print(A_SAMPLES)
-
-SAMPLES = glob_wildcards('data/MS151/liver/rawReads/{sample}.fastq.gz').sample
+SAMPLES = glob_wildcards(DATA + 'rawReads/{sample}.fastq.gz').sample
 print(SAMPLES)
 
+# Define input function
+#----------------------------------------------------------
+
+# Input function for species specific reference genome files
+def get_index_files(wildcards):
+    if SPECIES == 'Sscrofa':
+        genome = "ref/Sscrofa/Sus_scrofa11.1.fa"
+        anno = "ref/Sscrofa/Sus_scrofa11.1.gtf"
+    elif SPECIES == 'Mmusculus':
+        genome = "ref/Mmusculus/GRCm38.fa"
+        anno = "ref/Mmusculus/GRCm38_anno.gtf" 
+    elif SPECIES == 'Rnor':
+        genome = "ref/Rnor/Rattus_norvegicus.mRatBN7.2.dna.toplevel.fa"
+        anno = "ref/Rnor/mRatBN7.2.110.gtf" 
+    return [genome, anno]
 #-----------------------------------------------------------------------------
 
 rule all: 
     input:     
-        expand("data/{dataset}/{organ}/results/alignedReads_trans/{sample}_ReadsPerGene.out.tab", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
+        expand(DATA + "results/alignedReads/{sample}_{species}_ReadsPerGene.out.tab", sample=SAMPLES, species=SPECIES)
 
 #-------------------------------------------------------------------------------
+
+rule generateIndex:
+    conda:
+        "envs/STAR.yaml"
+    
+    input:
+        get_index_files 
+    
+    output: 
+        "ref/{species}/starIndex/genomeParameters.txt"
+
+    threads: 20
+        
+    shell: 
+        "STAR --runThreadN {threads} --runMode genomeGenerate --genomeDir ref/{wildcards.species}/starIndex/ "
+        "--genomeFastaFiles {input[0]} --sjdbGTFfile {input[1]} --sjdbOverhang 100"
+
+#--------------------------------------------------------------------------------
 
 rule alignReads:
     conda:
         "envs/STAR.yaml"
         
     input: 
-        reads = expand("data/MS151/liver/rawReads/{{sample}}.fastq.gz", sample = SAMPLES),
-        index = "ref/starIndex38/genomeParameters.txt",
-        anno = "ref/GRCm38_anno.gtf"
+        get_index_files,
+        reads = expand(DATA + "rawReads/{{sample}}.fastq.gz", sample = SAMPLES),
+        index = "ref/{species}/starIndex/genomeParameters.txt"
+        
        
     output:
-       expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}_ReadsPerGene.out.tab", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
+        alignment = expand(DATA + "results/alignedReads/{{sample}}_{{species}}_ReadsPerGene.out.tab", sample=SAMPLES, species=SPECIES)
 
     params:
-        indir = "data/MS151/liver/rawReads",
-        outdir = "data/MS151/liver/results/alignedReads_trans"
+        indir = DATA + "rawReads/",
+        outdir = DATA + "/results/alignedReads"
         
     threads: 20
        
     shell: 
-        "gunzip data/MS151/liver/rawReads/{wildcards.sample}.fastq.gz && STAR --runThreadN 20 --genomeDir ref/starIndex38/ "
+        "gunzip {input.reads} && STAR --runThreadN {threads} --genomeDir ref/{wildcards.species}/starIndex/ "
         "--readFilesIn {params.indir}/{wildcards.sample}.fastq "
-        "--quantMode TranscriptomeSAM GeneCounts --sjdbGTFfile {input.anno} --outFileNamePrefix {params.outdir}/{wildcards.sample}_ --outSAMtype BAM SortedByCoordinate --outSAMstrandField intronMotif"
+        "--quantMode TranscriptomeSAM GeneCounts --sjdbGTFfile {input[1]} --outFileNamePrefix {params.outdir}/{wildcards.sample}_{wildcards.species}_ --outSAMtype BAM SortedByCoordinate --outSAMstrandField intronMotif"
 
-#-------------------------------------------------------------------------------
-
-rule gzipFastqs:
-    "envs/STAR.yaml"
-
-    input: 
-        fastqs = "data/MS151/liver/rawReads/"
-
-    output: 
-        gzipped = expand("data/{dataset}/{organ}/results/alignedReads_trans/{{sample}}.fastq.gz", dataset = DATASET, sample=SAMPLES, organ=ORGANS)
-
-    threads: 20
-
-    shell: 
-        "parallel --gnu -j-2 --eta gzip ::: *.fastq"
+#gunzip {input.reads} && 

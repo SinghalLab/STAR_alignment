@@ -12,3 +12,4 @@ rule gzipFastqs:
     shell: 
         "parallel --gnu -j-2 --eta gzip ::: *.fastq"
 
+

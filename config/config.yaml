@@ -1,5 +1,5 @@
 workdir: 
-    "/mnt/sds-hd/sd22g004/AG_AngioRhythms/02-Lab-Members/lorna_wessels/bulkRNAseq/"
+    "/mnt/sds-hd/sd22g004/Big-DATA/bulkRNAseq/STAR_alignment/"
 
 genome:
     "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/GRCm39.genome.fa.gz"
@@ -8,5 +8,8 @@ annotations:
     "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/gencode.vM30.annotation.gtf.gz"
     
 
-    
-    
+path_data: 'data/MS150/aging/'
+
+species: 'Mmusculus'
+#species: 'Sscrofa'
+#species: 'Rnor'
