@@ -10,6 +10,6 @@ rule gzipFastqs:
     threads: 20
 
     shell: 
-        "parallel --gnu -j-2 --eta gzip ::: *.fastq"
+        "parallel --gnu -j-8 --eta gzip ::: *.fastq"
 
 

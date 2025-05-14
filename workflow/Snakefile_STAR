@@ -15,8 +15,10 @@ print(DATA)
 SPECIES = config['species']
 print(SPECIES)
 
-SAMPLES = glob_wildcards(DATA + 'rawReads/{sample}.fastq.gz').sample
+SAMPLES = glob_wildcards(DATA + 'rawReads/{sample}_1.fq.gz').sample
 print(SAMPLES)
+
+
 
 # Define input function
 #----------------------------------------------------------
@@ -32,6 +34,9 @@ def get_index_files(wildcards):
     elif SPECIES == 'Rnor':
         genome = "ref/Rnor/Rattus_norvegicus.mRatBN7.2.dna.toplevel.fa"
         anno = "ref/Rnor/mRatBN7.2.110.gtf" 
+    elif SPECIES == 'MmGENCODE':
+        genome = "ref/MmGENCODE/GRCm38.p6.genome.fa"
+        anno = "ref/MmGENCODE/gencode.vM25.annotation.gtf" 
     return [genome, anno]
 #-----------------------------------------------------------------------------
 
@@ -65,7 +70,8 @@ rule alignReads:
         
     input: 
         get_index_files,
-        reads = expand(DATA + "rawReads/{{sample}}.fastq.gz", sample = SAMPLES),
+        read1 = expand(DATA + "rawReads/{{sample}}_1.fq.gz", sample = SAMPLES),
+        read2 = expand(DATA + "rawReads/{{sample}}_2.fq.gz", sample = SAMPLES),
         index = "ref/{species}/starIndex/genomeParameters.txt"
         
        
@@ -76,11 +82,10 @@ rule alignReads:
         indir = DATA + "rawReads/",
         outdir = DATA + "/results/alignedReads"
         
-    threads: 20
+    threads: 32
        
     shell: 
-        "gunzip {input.reads} && STAR --runThreadN {threads} --genomeDir ref/{wildcards.species}/starIndex/ "
-        "--readFilesIn {params.indir}/{wildcards.sample}.fastq "
+        "STAR --runThreadN {threads} --genomeDir ref/{wildcards.species}/starIndex/ "
+        "--readFilesIn {input.read1} {input.read2} --readFilesCommand zcat "
         "--quantMode TranscriptomeSAM GeneCounts --sjdbGTFfile {input[1]} --outFileNamePrefix {params.outdir}/{wildcards.sample}_{wildcards.species}_ --outSAMtype BAM SortedByCoordinate --outSAMstrandField intronMotif"
 
-#gunzip {input.reads} && 
