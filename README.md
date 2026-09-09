@@ -11,7 +11,8 @@ Basic alignment level QC parameters can be explored in the Log.final.out file cr
 This pipeline is designed to be run on a SLURM managed cluster. 
 
 ## Requirements
-To use this pipeline the installation of snakemake in a conda environment is required ideally created via mamba. 
+To use this pipeline the installation of snakemake in a conda environment is required ideally created via mamba. **Note**: Newer snakemake versions rely on pixi instead of conda, which I can highly recommend!
+
 ```
 conda install -n base -c conda-forge mamba
 ```
