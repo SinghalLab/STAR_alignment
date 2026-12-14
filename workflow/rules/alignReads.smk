@@ -1,7 +1,4 @@
 rule alignReads:
-    conda:
-        "../envs/STAR.yaml"
-        
     input: 
         reads = expand("data/MS150/aging/rawReads/{{sample}}.fastq.gz", sample = SAMPLES),
         index = "ref/starIndex38/genomeParameters.txt",

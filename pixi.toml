@@ -1,0 +1,31 @@
+[workspace]
+name = "star-alignment"
+description = "Environment for the STAR alignment Snakemake workflows"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[dependencies]
+# Snakemake 7.x: matches the min_version("7.0") Snakefiles; jobs run
+# locally (no cluster scheduler on this workstation).
+snakemake-minimal = "7.32.4.*"
+python = "3.11.*"
+pulp = "<2.8"        # snakemake 7 breaks with pulp >= 2.8
+# Tools called by the rules (mirror workflow/envs/*.yaml)
+star = "==2.7.10a"
+parallel = "*"
+wget = "*"
+gzip = "*"
+pigz = "*"
+samtools = "*"
+
+[feature.stringtie.dependencies]
+stringtie = "*"
+
+[environments]
+default = { features = [], solve-group = "main" }
+stringtie = { features = ["stringtie"], solve-group = "main" }
+
+[tasks]
+# Run from the STAR_alignment directory; add e.g. `-n` for a dry run.
+star = "snakemake -s workflow/Snakefile_STAR --cores 32"
+circ = "snakemake -s workflow/Snakefile_circ --cores 32"

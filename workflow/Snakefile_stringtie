@@ -36,9 +36,6 @@ rule all:
 #-------------------------------------------------------------------------------
 
 rule generateGTF:
-    conda:
-        "envs/stringtie.yaml"
-        
     input: 
         reads = expand("data/MS150/aging/results/alignedReads_trans/{{sample}}_Aligned.sortedByCoord.out.bam", sample = SAMPLES),
         guide_anno = "ref/GRCm38_anno.gtf"
@@ -55,9 +52,6 @@ rule generateGTF:
 #-----------------------------------------------------------------------------------------------
 
 rule getList:
-    conda: 
-        "envs/stringtie.yaml"
-
     input:
         gtf = "data/{dataset}/{organ}/results/stringtie/"
 
@@ -70,9 +64,6 @@ rule getList:
 #-----------------------------------------------------------------------------------------------
 
 rule mergeGTFs:
-    conda:
-        "envs/stringtie.yaml"
-        
     input: 
         gtf_list = "data/{dataset}/{organ}/results/stringtie/gtf_list.txt",
         guide_anno = "ref/GRCm38_anno.gtf"
@@ -89,9 +80,6 @@ rule mergeGTFs:
 #-----------------------------------------------------------------------------------------------
 
 rule count:
-    conda:
-        "envs/stringtie.yaml"
-        
     input: 
         reads = expand("data/MS150/aging/results/alignedReads_trans/{{sample}}_Aligned.sortedByCoord.out.bam", sample = SAMPLES),
         merged_gtf = "data/MS150/aging/results/stringtie_merge/merged.gtf"

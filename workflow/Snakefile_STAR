@@ -26,8 +26,8 @@ print(SAMPLES)
 # Input function for species specific reference genome files
 def get_index_files(wildcards):
     if SPECIES == 'Sscrofa':
-        genome = "ref/Sscrofa/Sus_scrofa11.1.fa"
-        anno = "ref/Sscrofa/Sus_scrofa11.1.gtf"
+        genome = "ref/Sscrofa/Sus_scrofa.Sscrofa11.1.dna.toplevel.fa"
+        anno = "ref/Sscrofa/Sus_scrofa.Sscrofa11.1.115.gtf"
     elif SPECIES == 'Mmusculus':
         genome = "ref/Mmusculus/GRCm38.fa"
         anno = "ref/Mmusculus/GRCm38_anno.gtf" 
@@ -37,6 +37,11 @@ def get_index_files(wildcards):
     elif SPECIES == 'MmGENCODE':
         genome = "ref/MmGENCODE/GRCm38.p6.genome.fa"
         anno = "ref/MmGENCODE/gencode.vM25.annotation.gtf" 
+    elif SPECIES == 'Hsapiens':
+        genome = "ref/Hsapiens/GRCh38.fa"
+        anno = "ref/Hsapiens/GRCh38.gtf"
+    else:
+        raise ValueError(f"Unknown species '{SPECIES}' in config.yaml")
     return [genome, anno]
 #-----------------------------------------------------------------------------
 
@@ -47,9 +52,6 @@ rule all:
 #-------------------------------------------------------------------------------
 
 rule generateIndex:
-    conda:
-        "envs/STAR.yaml"
-    
     input:
         get_index_files 
     
@@ -65,9 +67,6 @@ rule generateIndex:
 #--------------------------------------------------------------------------------
 
 rule alignReads:
-    conda:
-        "envs/STAR.yaml"
-        
     input: 
         get_index_files,
         read1 = expand(DATA + "rawReads/{{sample}}_1.fq.gz", sample = SAMPLES),

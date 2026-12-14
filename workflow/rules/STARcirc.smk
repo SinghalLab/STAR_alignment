@@ -1,7 +1,4 @@
 rule generateIndex:
-    conda:
-        "envs/STAR.yaml"
-    
     input:
         get_index_files 
     
@@ -17,9 +14,6 @@ rule generateIndex:
 #--------------------------------------------------------------------------------
 
 rule circAlignReads:
-    conda:
-        "envs/STAR.yaml"
-        
     input: 
         get_index_files,
         reads1 = expand(DATA + "rawReads/{{sample}}_1.fastq.gz", sample = SAMPLES),

@@ -1,8 +1,0 @@
-name: STAR
-channels:
-  - bioconda
-  - conda-forge
-  - defaults
-dependencies:
-  - star=2.7.10a=h9ee0642_0
-  - parallel

@@ -1,8 +1,5 @@
 
 rule generateIndex:
-    conda:
-        "../envs/STAR.yaml"
-    
     input:
         genome = "datasets/test/data/ref/GRCm39.fa",
         anno = "datasets/test/data/ref/GRCm39_anno.gtf"

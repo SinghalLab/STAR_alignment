@@ -1,5 +1,5 @@
 workdir: 
-    "/mnt/sds-hd/sd22g004/Big-DATA/bulkRNAseq/STAR_alignment/"
+    "/net/sds-hd/sd22g004/Big-DATA/bulkRNAseq/STAR_alignment/"
 
 genome:
     "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/GRCm39.genome.fa.gz"
@@ -8,9 +8,10 @@ annotations:
     "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/gencode.vM30.annotation.gtf.gz"
     
 
-path_data: 'data/Bosentan/'
+path_data: 'data/MS_CQ360_EC_Kopie/'
 
 #species: 'MmGENCODE'
 species: 'Mmusculus'
 #species: 'Sscrofa'
 #species: 'Rnor'
+#species: 'Hsapiens'

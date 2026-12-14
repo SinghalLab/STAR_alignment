@@ -8,7 +8,6 @@ workflow/.DS_Store
 workflow/envs/.DS_Store
 
 #Cache
-config/slurm/__pycache__/
 
 
 #VS Code
